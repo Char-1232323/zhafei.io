@@ -30,6 +30,7 @@ function AppShell() {
 
   useEffect(() => {
     document.documentElement.lang = language
+    document.title = language === 'zh' ? '查飞 | 个人空间' : 'Fei Zha | Personal Space'
 
     try {
       window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
@@ -43,6 +44,7 @@ function AppShell() {
 
   return (
     <div className={styles.page}>
+      <div className={styles.academicReturn}><a href={import.meta.env.BASE_URL}>{language === 'zh' ? '← 返回学术主页' : '← Academic homepage'}</a></div>
       <main id="top" className={styles.main}>
         <Header
           brandLabel={siteContent.profile.name}

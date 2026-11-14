@@ -43,3 +43,20 @@
   margin: 0 auto;
   padding: 28px 0 96px;
 }
+
+.academicReturn {
+  width: min(1160px, calc(100% - 32px));
+  margin: 0 auto;
+  padding-top: 18px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.academicReturn a {
+  color: #826477;
+  text-decoration: none;
+}
+
+.academicReturn a:hover {
+  text-decoration: underline;
+}
