@@ -1,5 +1,45 @@
 import type { LanguageCode } from '../i18n/language'
-import type { SiteContent } from '../types/content'
+import type { PublicationItem, SiteContent } from '../types/content'
+
+const contextRenderer: Omit<PublicationItem, 'abstract'> = {
+  title: 'ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds',
+  venue: 'arXiv 2026',
+  year: '2026',
+  link: 'https://arxiv.org/abs/2611.25838',
+  projectUrl: 'https://rainzor.github.io/contextrenderer/',
+  repositoryUrl: 'https://github.com/Rainzor/ContextRenderer',
+  authors: ['Runze Wang', 'Fei Zha', 'Bing He', 'Ke Xu', 'Zhongyuan Wu', 'Yuxuan Xie', 'Wenzheng Wu', 'Zhongyuan Liu', 'Youcheng Cai', 'Ligang Liu'],
+  equalContributionAuthors: ['Runze Wang', 'Fei Zha', 'Bing He']
+}
+
+const gameWM: Omit<PublicationItem, 'abstract'> = {
+  title: 'GameWM: Toward Next-Generation Video Games with Interaction-Centric World Models',
+  venue: 'arXiv 2026',
+  year: '2026',
+  link: 'https://arxiv.org/abs/2611.19247',
+  projectUrl: 'https://game-world-model.github.io/',
+  repositoryUrl: 'https://github.com/hebing-sjtu/GameWM',
+  authors: ['Bing He', 'Runze Wang', 'Fei Zha', 'Zhongyuan Wu', 'Ke Xu', 'Tao Zhuang', 'Yuxuan Xie', 'Zhongyuan Liu'],
+  equalContributionAuthors: ['Bing He', 'Runze Wang', 'Fei Zha']
+}
+
+const moePot: Omit<PublicationItem, 'abstract'> = {
+  title: 'Mixture-of-Experts Operator Transformer for Large-Scale PDE Pre-Training',
+  venue: 'NeurIPS 2025 Poster (MoE-POT)',
+  year: '2025',
+  link: 'https://neurips.cc/virtual/2025/loc/san-diego/poster/118221',
+  repositoryUrl: 'https://github.com/haiyangxin/MoEPOT',
+  authors: ['Hong Wang', 'Haiyang Xin', 'Jie Wang', 'Xuanze Yang', 'Fei Zha', 'huanshuo dong', 'Yan Jiang']
+}
+
+const easy3E: Omit<PublicationItem, 'abstract'> = {
+  title: 'Easy3E: Feed-Forward 3D Asset Editing via Rectified Voxel Flow',
+  venue: 'CVPR 2026 (Easy3E)',
+  year: '2026',
+  link: 'https://arxiv.org/abs/2602.21499',
+  projectUrl: 'https://ustc3dv.github.io/Easy3E/',
+  authors: ['Shimin Hu', 'Yuanyi Wei', 'Fei Zha', 'Yudong Guo', 'Juyong Zhang']
+}
 
 export const siteContentEn: SiteContent = {
   profile: {
@@ -101,20 +141,20 @@ export const siteContentEn: SiteContent = {
   ],
   publications: [
     {
-      title: 'Mixture-of-Experts Operator Transformer for Large-Scale PDE Pre-Training',
-      venue: 'NeurIPS 2025 Poster (MoE-POT)',
-      year: '2025',
-      link: 'https://neurips.cc/virtual/2025/loc/san-diego/poster/118221',
-      authors: ['Hong Wang', 'Haiyang Xin', 'Jie Wang', 'Xuanze Yang', 'Fei Zha', 'huanshuo dong', 'Yan Jiang'],
+      ...contextRenderer,
+      abstract: 'ContextRenderer uses autoregressive video diffusion to render interactive game worlds. It compresses visual history to maintain continuity as scene conditions change and can render from multiple game-engine proxy formats.'
+    },
+    {
+      ...gameWM,
+      abstract: 'GameWM pairs an engine that computes game rules and state with a video model that generates appearance and interaction details. The same game mechanic can take different visual forms across characters and worlds.'
+    },
+    {
+      ...moePot,
       abstract:
         'Pre-training has proven effective for PDE neural operators, but heterogeneous datasets and dense model scaling remain challenging. MoE-POT introduces a sparse-activated Mixture-of-Experts operator transformer with a layer-wise router that selects 4 routed experts from 16 plus 2 shared experts. Pre-trained from 30M to 0.5B parameters on six public PDE datasets, the 90M activated-parameter model reports up to 40% lower zero-shot error than existing 120M activated-parameter baselines.'
     },
     {
-      title: 'Easy3E: Feed-Forward 3D Asset Editing via Rectified Voxel Flow',
-      venue: 'CVPR 2026 (Easy3E)',
-      year: '2026',
-      link: 'https://arxiv.org/abs/2602.21499',
-      authors: ['Shimin Hu', 'Yuanyi Wei', 'Fei Zha', 'Yudong Guo', 'Juyong Zhang'],
+      ...easy3E,
       abstract:
         'Easy3E proposes a feed-forward 3D editing framework built on TRELLIS that edits 3D models from a single editing view. It introduces Voxel FlowEdit in sparse voxel latent space for globally consistent 3D deformation and a normal-guided single-to-multi-view module to restore high-frequency appearance details. Experiments show fast, globally consistent, and high-fidelity 3D model editing.'
     }
@@ -219,20 +259,20 @@ export const siteContentZh: SiteContent = {
   ],
   publications: [
     {
-      title: 'Mixture-of-Experts Operator Transformer for Large-Scale PDE Pre-Training',
-      venue: 'NeurIPS 2025 Poster (MoE-POT)',
-      year: '2025',
-      link: 'https://neurips.cc/virtual/2025/loc/san-diego/poster/118221',
-      authors: ['Hong Wang', 'Haiyang Xin', 'Jie Wang', 'Xuanze Yang', 'Fei Zha', 'huanshuo dong', 'Yan Jiang'],
+      ...contextRenderer,
+      abstract: 'ContextRenderer 使用自回归视频扩散渲染交互式游戏世界。它压缩视觉历史以在场景条件变化时保持画面连贯，并可处理多种游戏引擎代理表示。'
+    },
+    {
+      ...gameWM,
+      abstract: 'GameWM 将负责规则和状态的游戏引擎与生成画面及交互细节的视频模型结合，使同一游戏机制可以呈现不同角色和世界的视觉效果。'
+    },
+    {
+      ...moePot,
       abstract:
         '预训练已被证明对 PDE 神经算子有效，但异构数据集与稠密模型扩展仍具挑战。MoE-POT 提出稀疏激活的 Mixture-of-Experts operator transformer，并使用逐层路由器从 16 个路由专家中选择 4 个，同时配合 2 个共享专家。在六个公开 PDE 数据集上以 30M 到 0.5B 参数规模预训练后，其 90M 激活参数模型相比现有 120M 激活参数基线，零样本误差最高可降低 40%。'
     },
     {
-      title: 'Easy3E: Feed-Forward 3D Asset Editing via Rectified Voxel Flow',
-      venue: 'CVPR 2026 (Easy3E)',
-      year: '2026',
-      link: 'https://arxiv.org/abs/2602.21499',
-      authors: ['Shimin Hu', 'Yuanyi Wei', 'Fei Zha', 'Yudong Guo', 'Juyong Zhang'],
+      ...easy3E,
       abstract:
         'Easy3E 基于 TRELLIS 提出前馈式 3D 资产编辑框架，可从单个编辑视角完成 3D 模型编辑。方法在稀疏体素潜空间中引入 Voxel FlowEdit 以实现全局一致的三维形变，并通过法线引导的单视图到多视图模块恢复高频外观细节。实验结果表明该方法兼具速度、全局一致性与高保真质量。'
     }

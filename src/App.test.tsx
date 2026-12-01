@@ -13,8 +13,15 @@ describe('academic homepage and personal space', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: /Fei Zha/ })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Publications' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /^ContextRenderer:/ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /^GameWM:/ })).toBeInTheDocument()
     expect(screen.getByText(/Easy3E: Feed-Forward 3D Asset Editing/)).toBeInTheDocument()
     expect(screen.getByText(/Mixture-of-Experts Operator Transformer/)).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: 'Project page' }).map((link) => link.getAttribute('href'))).toEqual([
+      'https://rainzor.github.io/contextrenderer/',
+      'https://game-world-model.github.io/',
+      'https://ustc3dv.github.io/Easy3E/'
+    ])
     expect(screen.getByRole('link', { name: /Personal space/ })).toHaveAttribute('href', '?view=personal')
   })
 

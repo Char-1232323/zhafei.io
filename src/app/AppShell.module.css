@@ -1,6 +1,18 @@
 :global(:root) {
   color-scheme: light;
-  --bg: #fff8f5;
+  background: #fff;
+}
+
+:global(*) {
+  box-sizing: border-box;
+}
+
+:global(body) {
+  margin: 0;
+  min-width: 320px;
+}
+
+.page {
   --bg-soft: #fff2f6;
   --bg-blue: #eef6ff;
   --surface: rgba(255, 255, 255, 0.74);
@@ -12,26 +24,9 @@
   --accent-strong: #d96f98;
   --blue-accent: #8cb9f7;
   --shadow: 0 24px 60px rgba(209, 174, 187, 0.18);
-  font-family: 'Segoe UI', sans-serif;
-  background:
-    radial-gradient(circle at top left, rgba(255, 221, 234, 0.9), transparent 30%),
-    radial-gradient(circle at top right, rgba(214, 234, 255, 0.8), transparent 28%),
-    linear-gradient(180deg, #fffaf7 0%, #fff5fb 48%, #fdfcff 100%);
-  color: var(--text);
-}
-
-:global(*) {
-  box-sizing: border-box;
-}
-
-:global(body) {
-  margin: 0;
-  min-width: 320px;
-  background: var(--bg);
-}
-
-.page {
   min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: var(--text);
   background:
     radial-gradient(circle at 10% 20%, rgba(255, 214, 228, 0.56), transparent 24%),
     radial-gradient(circle at 90% 0%, rgba(204, 229, 255, 0.42), transparent 22%),

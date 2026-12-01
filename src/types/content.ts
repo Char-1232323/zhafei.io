@@ -66,6 +66,9 @@ export interface PublicationItem {
   link: string
   authors: string[]
   abstract: string
+  projectUrl?: string
+  repositoryUrl?: string
+  equalContributionAuthors?: string[]
 }
 
 export interface MoodCard {
