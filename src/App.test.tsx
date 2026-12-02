@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import App from './App'
 import { LANGUAGE_STORAGE_KEY } from './i18n/language'
 
@@ -15,6 +15,7 @@ describe('academic homepage and personal space', () => {
     expect(screen.getByRole('heading', { name: 'Publications' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /^ContextRenderer:/ })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /^GameWM:/ })).toBeInTheDocument()
+    expect(screen.getByText('Technical Report', { exact: true })).toBeInTheDocument()
     expect(screen.getByText(/Easy3E: Feed-Forward 3D Asset Editing/)).toBeInTheDocument()
     expect(screen.getByText(/Mixture-of-Experts Operator Transformer/)).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: 'Project page' }).map((link) => link.getAttribute('href'))).toEqual([
@@ -22,6 +23,9 @@ describe('academic homepage and personal space', () => {
       'https://game-world-model.github.io/',
       'https://ustc3dv.github.io/Easy3E/'
     ])
+    for (const paper of screen.getAllByRole('article')) {
+      expect(within(paper).getByRole('img')).toHaveAttribute('src', expect.stringMatching(/\.webp$/))
+    }
     expect(screen.getByRole('link', { name: /Personal space/ })).toHaveAttribute('href', '?view=personal')
   })
 

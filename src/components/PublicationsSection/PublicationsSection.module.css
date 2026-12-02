@@ -23,11 +23,31 @@
 }
 
 .card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
   padding: 22px 24px;
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.62);
   border: 1px solid var(--line);
   box-shadow: 0 12px 32px rgba(209, 174, 187, 0.12);
+}
+
+.details {
+  flex: 1;
+  min-width: 0;
+}
+
+.image {
+  display: block;
+  flex: none;
+  width: clamp(9rem, 21vw, 15rem);
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
 }
 
 .topRow {
@@ -68,4 +88,14 @@
 .abstract {
   color: var(--muted);
   line-height: 1.8;
+}
+
+@media (max-width: 40rem) {
+  .card {
+    flex-direction: column;
+  }
+
+  .image {
+    width: min(100%, 24rem);
+  }
 }

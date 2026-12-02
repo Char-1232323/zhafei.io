@@ -69,6 +69,7 @@ export interface PublicationItem {
   projectUrl?: string
   repositoryUrl?: string
   equalContributionAuthors?: string[]
+  image?: ImageAsset
 }
 
 export interface MoodCard {

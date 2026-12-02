@@ -1,7 +1,11 @@
+import contextRendererImage from '../assets/publications/context-renderer.webp'
+import easy3eImage from '../assets/publications/easy3e.webp'
+import gameWMImage from '../assets/publications/gamewm.webp'
+import moePotImage from '../assets/publications/moe-pot.webp'
 import type { LanguageCode } from '../i18n/language'
 import type { PublicationItem, SiteContent } from '../types/content'
 
-const contextRenderer: Omit<PublicationItem, 'abstract'> = {
+const contextRenderer = {
   title: 'ContextRenderer: Dynamic-Context Video Generation for Interactive Game Worlds',
   venue: 'arXiv 2026',
   year: '2026',
@@ -9,10 +13,14 @@ const contextRenderer: Omit<PublicationItem, 'abstract'> = {
   projectUrl: 'https://rainzor.github.io/contextrenderer/',
   repositoryUrl: 'https://github.com/Rainzor/ContextRenderer',
   authors: ['Runze Wang', 'Fei Zha', 'Bing He', 'Ke Xu', 'Zhongyuan Wu', 'Yuxuan Xie', 'Wenzheng Wu', 'Zhongyuan Liu', 'Youcheng Cai', 'Ligang Liu'],
-  equalContributionAuthors: ['Runze Wang', 'Fei Zha', 'Bing He']
-}
+  equalContributionAuthors: ['Runze Wang', 'Fei Zha', 'Bing He'],
+  image: {
+    src: contextRendererImage,
+    alt: 'ContextRenderer film still showing an interactive game scene with two characters and purple lightning'
+  }
+} satisfies Omit<PublicationItem, 'abstract'>
 
-const gameWM: Omit<PublicationItem, 'abstract'> = {
+const gameWM = {
   title: 'GameWM: Toward Next-Generation Video Games with Interaction-Centric World Models',
   venue: 'Technical Report',
   year: '2026',
@@ -20,26 +28,38 @@ const gameWM: Omit<PublicationItem, 'abstract'> = {
   projectUrl: 'https://game-world-model.github.io/',
   repositoryUrl: 'https://github.com/hebing-sjtu/GameWM',
   authors: ['Bing He', 'Runze Wang', 'Fei Zha', 'Zhongyuan Wu', 'Ke Xu', 'Tao Zhuang', 'Yuxuan Xie', 'Zhongyuan Liu'],
-  equalContributionAuthors: ['Bing He', 'Runze Wang', 'Fei Zha']
-}
+  equalContributionAuthors: ['Bing He', 'Runze Wang', 'Fei Zha'],
+  image: {
+    src: gameWMImage,
+    alt: 'GameWM teaser showing the same game interaction with different characters and visual styles'
+  }
+} satisfies Omit<PublicationItem, 'abstract'>
 
-const moePot: Omit<PublicationItem, 'abstract'> = {
+const moePot = {
   title: 'Mixture-of-Experts Operator Transformer for Large-Scale PDE Pre-Training',
   venue: 'NeurIPS 2025 Poster (MoE-POT)',
   year: '2025',
   link: 'https://neurips.cc/virtual/2025/loc/san-diego/poster/118221',
   repositoryUrl: 'https://github.com/haiyangxin/MoEPOT',
-  authors: ['Hong Wang', 'Haiyang Xin', 'Jie Wang', 'Xuanze Yang', 'Fei Zha', 'huanshuo dong', 'Yan Jiang']
-}
+  authors: ['Hong Wang', 'Haiyang Xin', 'Jie Wang', 'Xuanze Yang', 'Fei Zha', 'huanshuo dong', 'Yan Jiang'],
+  image: {
+    src: moePotImage,
+    alt: 'MoE-POT architecture showing the data pipeline and the routed mixture-of-experts layer'
+  }
+} satisfies Omit<PublicationItem, 'abstract'>
 
-const easy3E: Omit<PublicationItem, 'abstract'> = {
+const easy3E = {
   title: 'Easy3E: Feed-Forward 3D Asset Editing via Rectified Voxel Flow',
   venue: 'CVPR 2026 (Easy3E)',
   year: '2026',
   link: 'https://arxiv.org/abs/2602.21499',
   projectUrl: 'https://ustc3dv.github.io/Easy3E/',
-  authors: ['Shimin Hu', 'Yuanyi Wei', 'Fei Zha', 'Yudong Guo', 'Juyong Zhang']
-}
+  authors: ['Shimin Hu', 'Yuanyi Wei', 'Fei Zha', 'Yudong Guo', 'Juyong Zhang'],
+  image: {
+    src: easy3eImage,
+    alt: 'Easy3E examples comparing original and edited 3D characters, objects, and a room'
+  }
+} satisfies Omit<PublicationItem, 'abstract'>
 
 export const siteContentEn: SiteContent = {
   profile: {
@@ -260,19 +280,23 @@ export const siteContentZh: SiteContent = {
   publications: [
     {
       ...contextRenderer,
+      image: { ...contextRenderer.image, alt: 'ContextRenderer 项目影片中的双角色互动场景，伴有紫色闪电特效' },
       abstract: 'ContextRenderer 使用自回归视频扩散渲染交互式游戏世界。它压缩视觉历史以在场景条件变化时保持画面连贯，并可处理多种游戏引擎代理表示。'
     },
     {
       ...gameWM,
+      image: { ...gameWM.image, alt: 'GameWM 项目图展示同一游戏交互在不同角色和视觉风格下的呈现' },
       abstract: 'GameWM 将负责规则和状态的游戏引擎与生成画面及交互细节的视频模型结合，使同一游戏机制可以呈现不同角色和世界的视觉效果。'
     },
     {
       ...moePot,
+      image: { ...moePot.image, alt: 'MoE-POT 架构图展示数据处理流程与带路由机制的混合专家层' },
       abstract:
         '预训练已被证明对 PDE 神经算子有效，但异构数据集与稠密模型扩展仍具挑战。MoE-POT 提出稀疏激活的 Mixture-of-Experts operator transformer，并使用逐层路由器从 16 个路由专家中选择 4 个，同时配合 2 个共享专家。在六个公开 PDE 数据集上以 30M 到 0.5B 参数规模预训练后，其 90M 激活参数模型相比现有 120M 激活参数基线，零样本误差最高可降低 40%。'
     },
     {
       ...easy3E,
+      image: { ...easy3E.image, alt: 'Easy3E 示例对比三维角色、物体和室内场景在编辑前后的效果' },
       abstract:
         'Easy3E 基于 TRELLIS 提出前馈式 3D 资产编辑框架，可从单个编辑视角完成 3D 模型编辑。方法在稀疏体素潜空间中引入 Voxel FlowEdit 以实现全局一致的三维形变，并通过法线引导的单视图到多视图模块恢复高频外观细节。实验结果表明该方法兼具速度、全局一致性与高保真质量。'
     }

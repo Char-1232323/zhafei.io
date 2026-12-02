@@ -183,26 +183,37 @@ function AcademicHome() {
             )}
             {papers.map((paper) => (
               <article className={styles.paper} key={paper.title}>
-                <p className={styles.venue} lang="en">{paper.venue.replace(' (Easy3E)', '').replace(' (MoE-POT)', '')}</p>
-                <h3 lang="en">{paper.title}</h3>
-                <p className={styles.authors} lang="en">
-                  {paper.authors.map((author, index) => (
-                    <span key={author}>
-                      {author === 'Fei Zha' ? <strong>{author}</strong> : author}
-                      {paper.equalContributionAuthors?.includes(author) && <sup>*</sup>}
-                      {index < paper.authors.length - 1 ? ', ' : ''}
-                    </span>
-                  ))}
-                </p>
-                <div className={styles.paperLinks}>
-                  <a href={paper.link} target="_blank" rel="noreferrer">{text.paper}</a>
-                  {paper.projectUrl && (
-                    <a href={paper.projectUrl} target="_blank" rel="noreferrer">{text.project}</a>
-                  )}
-                  {paper.repositoryUrl && (
-                    <a href={paper.repositoryUrl} target="_blank" rel="noreferrer">GitHub</a>
-                  )}
+                <div className={styles.paperDetails}>
+                  <p className={styles.venue} lang="en">{paper.venue.replace(' (Easy3E)', '').replace(' (MoE-POT)', '')}</p>
+                  <h3 lang="en">{paper.title}</h3>
+                  <p className={styles.authors} lang="en">
+                    {paper.authors.map((author, index) => (
+                      <span key={author}>
+                        {author === 'Fei Zha' ? <strong>{author}</strong> : author}
+                        {paper.equalContributionAuthors?.includes(author) && <sup>*</sup>}
+                        {index < paper.authors.length - 1 ? ', ' : ''}
+                      </span>
+                    ))}
+                  </p>
+                  <div className={styles.paperLinks}>
+                    <a href={paper.link} target="_blank" rel="noreferrer">{text.paper}</a>
+                    {paper.projectUrl && (
+                      <a href={paper.projectUrl} target="_blank" rel="noreferrer">{text.project}</a>
+                    )}
+                    {paper.repositoryUrl && (
+                      <a href={paper.repositoryUrl} target="_blank" rel="noreferrer">GitHub</a>
+                    )}
+                  </div>
                 </div>
+                {paper.image && (
+                  <img
+                    className={styles.paperImage}
+                    src={paper.image.src}
+                    alt={paper.image.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
               </article>
             ))}
           </div>

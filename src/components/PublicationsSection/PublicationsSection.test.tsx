@@ -18,6 +18,7 @@ describe('PublicationsSection', () => {
     expect(screen.getByText(/^GameWM: Toward Next-Generation Video Games/)).toBeInTheDocument()
     expect(screen.getByText(/Shimin Hu/)).toBeInTheDocument()
     expect(screen.getAllByText('Fei Zha', { selector: 'strong' })).toHaveLength(4)
+    expect(screen.getAllByRole('img')).toHaveLength(4)
     expect(screen.getByText(/Easy3E proposes a feed-forward 3D editing framework/)).toBeInTheDocument()
   })
 })

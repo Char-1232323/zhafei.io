@@ -18,22 +18,33 @@ function PublicationsSection({ publications, title, subtitle }: PublicationsSect
       <div className={styles.list}>
         {publications.map((paper) => (
           <article key={paper.title} className={styles.card}>
-            <div className={styles.topRow}>
-              <h3 className={styles.paperTitle}>{paper.title}</h3>
-              <a href={paper.link} target="_blank" rel="noopener noreferrer" className={styles.link}>
-                {paper.venue}
-              </a>
+            <div className={styles.details}>
+              <div className={styles.topRow}>
+                <h3 className={styles.paperTitle}>{paper.title}</h3>
+                <a href={paper.link} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                  {paper.venue}
+                </a>
+              </div>
+              <p className={styles.meta}>{paper.year}</p>
+              <p className={styles.authors}>
+                {paper.authors.map((author, index) => (
+                  <span key={`${paper.title}-${author}`}>
+                    {author === 'Fei Zha' ? <strong>{author}</strong> : author}
+                    {index < paper.authors.length - 1 ? ', ' : ''}
+                  </span>
+                ))}
+              </p>
+              <p className={styles.abstract}>{paper.abstract}</p>
             </div>
-            <p className={styles.meta}>{paper.year}</p>
-            <p className={styles.authors}>
-              {paper.authors.map((author, index) => (
-                <span key={`${paper.title}-${author}`}>
-                  {author === 'Fei Zha' ? <strong>{author}</strong> : author}
-                  {index < paper.authors.length - 1 ? ', ' : ''}
-                </span>
-              ))}
-            </p>
-            <p className={styles.abstract}>{paper.abstract}</p>
+            {paper.image && (
+              <img
+                className={styles.image}
+                src={paper.image.src}
+                alt={paper.image.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
           </article>
         ))}
       </div>
