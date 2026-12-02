@@ -42,6 +42,7 @@ const moePot = {
   link: 'https://neurips.cc/virtual/2025/loc/san-diego/poster/118221',
   repositoryUrl: 'https://github.com/haiyangxin/MoEPOT',
   authors: ['Hong Wang', 'Haiyang Xin', 'Jie Wang', 'Xuanze Yang', 'Fei Zha', 'huanshuo dong', 'Yan Jiang'],
+  equalContributionAuthors: ['Hong Wang', 'Haiyang Xin'],
   image: {
     src: moePotImage,
     alt: 'MoE-POT architecture showing the data pipeline and the routed mixture-of-experts layer'
