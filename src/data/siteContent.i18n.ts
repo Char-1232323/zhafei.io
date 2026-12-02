@@ -14,7 +14,7 @@ const contextRenderer: Omit<PublicationItem, 'abstract'> = {
 
 const gameWM: Omit<PublicationItem, 'abstract'> = {
   title: 'GameWM: Toward Next-Generation Video Games with Interaction-Centric World Models',
-  venue: 'arXiv 2026 · Technical Report',
+  venue: 'Technical Report',
   year: '2026',
   link: 'https://arxiv.org/abs/2611.19247',
   projectUrl: 'https://game-world-model.github.io/',
